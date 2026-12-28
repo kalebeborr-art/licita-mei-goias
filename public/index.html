@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Licita MEI Goiás: licitações abertas para MEI</title>
+<meta name="description" content="Licitações abertas em Goiás para microempreendedores individuais, com dados do PNCP.">
+<meta property="og:title" content="Licita MEI Goiás">
+<meta property="og:description" content="Licitações abertas em Goiás que cabem no seu MEI, com dados do PNCP.">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="icone.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..110,400..800&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#lista">Ir para as licitações</a>
+<header class="topo">
+  <div class="faixa barra">
+    <a class="marca" href="./"><img src="icone.svg" alt="" width="28" height="28">Licita MEI Goiás</a>
+    <nav aria-label="Principal"><a href="#licitacoes">Licitações</a><a href="#como-participar">Como participar</a><a href="#muda-2027">Regras de 2027</a></nav>
+  </div>
+  <div class="faixa abertura">
+    <div>
+      <h1>Licitações abertas em Goiás que cabem no seu MEI</h1>
+      <p id="resumo" class="resumo">Carregando as licitações…</p>
+    </div>
+    <form id="form-cnpj" novalidate>
+      <label for="cnpj">Seu CNPJ mostra as licitações do seu ramo</label>
+      <div class="linha"><input id="cnpj" inputmode="numeric" autocomplete="off" placeholder="00.000.000/0000-00" maxlength="18"><button class="botao">Filtrar pelo meu ramo</button></div>
+      <p id="cnpj-msg" class="ajuda" role="status">Usamos a BrasilAPI para ler sua atividade na Receita. O CNPJ não fica salvo.</p>
+    </form>
+  </div>
+</header>
+
+<main class="faixa" id="licitacoes">
+  <div id="aviso" class="aviso" role="status" hidden></div>
+  <div class="abas" role="group" aria-label="Quais licitações mostrar">
+    <button data-aba="mei" aria-pressed="true">Para MEI <b></b></button>
+    <button data-aba="todas" aria-pressed="false">Todas <b></b></button>
+    <button data-aba="salvas" aria-pressed="false">Salvas <b></b></button>
+  </div>
+  <p id="explica" class="explica"></p>
+
+  <div class="corpo">
+    <details class="filtros" open>
+      <summary>Filtros</summary>
+      <form id="filtros">
+        <div class="campo"><label for="q">Buscar no edital e nos itens</label><input id="q" type="search" placeholder="Ex.: marmita, pintura, toner"></div>
+        <div class="campo"><label for="cidade">Cidade</label><select id="cidade"><option value="">Todas de Goiás</option></select></div>
+        <div class="campo"><label for="prazo">Prazo para proposta</label><select id="prazo"><option value="">Qualquer prazo</option><option value="1">Até amanhã</option><option value="7">Próximos 7 dias</option><option value="15">Próximos 15 dias</option><option value="30">Próximos 30 dias</option></select></div>
+        <div class="campo"><label for="modalidade">Modalidade</label><select id="modalidade"><option value="">Todas</option></select></div>
+        <label class="marcar"><input type="checkbox" id="exclusiva"> Só com itens exclusivos para ME/EPP</label>
+        <fieldset><legend>Ramo</legend><div id="ramos"></div></fieldset>
+        <button type="reset" class="botao claro">Limpar filtros</button>
+      </form>
+    </details>
+    <section aria-label="Resultados">
+      <div class="cabeca"><h2 id="contagem" aria-live="polite"></h2>
+        <label>Ordenar por <select id="ordem"><option value="fim">Prazo mais próximo</option><option value="novas">Mais recentes</option><option value="menor">Menor valor</option><option value="maior">Maior valor</option></select></label></div>
+      <ol id="lista"></ol>
+      <button id="mais" class="botao claro" hidden>Mostrar mais</button>
+    </section>
+  </div>
+</main>
+
+<section class="guia" id="como-participar">
+  <div class="faixa">
+    <h2>Como participar sendo MEI</h2>
+    <ol class="passos">
+      <li><h3>Leia o edital</h3><p>Confira o que será comprado, o prazo de entrega e se a sua atividade no CNPJ combina com o objeto.</p></li>
+      <li><h3>Cadastre-se no sistema da disputa</h3><p>Cada órgão usa um sistema. Nas compras federais é o Compras.gov.br, com cadastro no SICAF. O edital diz qual é o seu caso.</p></li>
+      <li><h3>Separe os documentos</h3><p>Em geral: certificado do MEI (CCMEI), certidões federal, estadual e municipal, FGTS e trabalhista. O edital traz a lista completa.</p></li>
+      <li><h3>Envie a proposta no prazo</h3><p>Some material, frete, imposto e seu lucro antes de definir o preço. Ganhar abaixo do custo dá prejuízo e pode gerar multa.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="faixa regras" id="muda-2027">
+  <h2>O que muda em 1º de janeiro de 2027</h2>
+  <p>A <a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm" target="_blank" rel="noopener">Lei Complementar 238/2026</a> alterou as regras do MEI e das compras públicas.</p>
+  <table>
+    <thead><tr><th scope="col">Regra</th><th scope="col">Até 31/12/2026</th><th scope="col">A partir de 2027</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Faturamento anual do MEI</th><td>R$ 81 mil</td><td>R$ 110 mil em 2027 e R$ 140 mil a partir de 2028</td></tr>
+      <tr><th scope="row">Itens exclusivos para ME e EPP</th><td>Itens de até R$ 80 mil</td><td>Itens até o limite de dispensa para obras (art. 75, I, da Lei 14.133)</td></tr>
+      <tr><th scope="row">Licitação só para MEI</th><td>Não prevista</td><td>O órgão pode fazer, em itens de até metade do limite de dispensa para compras (art. 75, II)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<footer><div class="faixa"><p>Fonte dos dados: <a href="https://pncp.gov.br" target="_blank" rel="noopener">Portal Nacional de Contratações Públicas (PNCP)</a>. Este site não é oficial. Antes de participar, confirme tudo no edital.</p><button id="atualizar" class="botao claro" hidden>Atualizar agora</button></div></footer>
+
+<dialog id="detalhe" aria-labelledby="d-titulo"><div id="d-corpo"></div></dialog>
+<script src="ramos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
